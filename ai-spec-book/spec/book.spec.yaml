@@ -1,0 +1,21 @@
+book:
+  title: "Physical AI & Humanoid Robotics"
+  theme: "Embodied Intelligence in the Physical World"
+  methodology: "Spec-Driven Development"
+  ai_author: "Gemini CLI"
+  framework: "Spec-Kit Plus"
+  objectives:
+    - Teach Physical AI and embodied intelligence
+    - Master ROS 2 for robotic nervous systems
+    - Simulate humanoids using digital twins
+    - Deploy AI brains using NVIDIA Isaac
+    - Integrate Vision-Language-Action pipelines
+    - Build autonomous humanoid systems
+  audience:
+    - AI students
+    - Robotics engineers
+    - Systems designers
+    - Advanced learners
+  delivery:
+    platform: "Docusaurus"
+    deployment: "GitHub Pages"

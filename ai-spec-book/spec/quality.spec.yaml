@@ -1,0 +1,35 @@
+# Content Quality Gates and Validation Rules
+
+# These rules are used to validate the AI-generated content after it's created.
+# A CI/CD pipeline should run scripts to enforce these rules.
+
+quality_gates:
+  - id: "QG001"
+    description: "Check for broken links within the document."
+    type: "linter"
+    tool: "markdown-link-check"
+  
+  - id: "QG002"
+    description: "Ensure all code blocks have a specified language."
+    type: "regex"
+    pattern: "```\n" # Fails if a code block is not language-specific, e.g., ```python
+    
+  - id: "QG003"
+    description: "Verify that all key concepts from the chapter spec are mentioned."
+    type: "script"
+    script: "scripts/validate_concepts.py" # A custom script to run
+
+  - id: "QG004"
+    description: "Check for placeholder text like 'TODO', 'FIXME', or '...'.."
+    type: "regex"
+    pattern: "(TODO|FIXME|\.\.\.)"
+
+  - id: "QG005"
+    description: "Enforce a maximum line length of 120 characters for readability."
+    type: "linter"
+    tool: "prettier"
+    
+  - id: "QG006"
+    description: "No 'hallucinated' API calls or libraries should be present."
+    type: "script"
+    script: "scripts/validate_api_usage.py"

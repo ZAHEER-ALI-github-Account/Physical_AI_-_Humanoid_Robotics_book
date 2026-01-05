@@ -1,0 +1,17 @@
+# Module Specification: The Robotic Nervous System (ROS 2)
+
+name: "Module 1: The Robotic Nervous System (ROS 2)"
+concepts:
+  - "Introduction to ROS 2"
+  - "ROS 2 Nodes"
+  - "ROS 2 Topics"
+  - "ROS 2 Services"
+  - "ROS 2 Actions"
+  - "URDF in ROS 2"
+  - "Launch Files"
+implementation:
+  language: "Python"
+  library: "rclpy"
+models:
+  - "A simple two-wheeled differential drive robot URDF."
+learning_outcome: "Students will be able to build a distributed communication system for a robot, enabling control and data flow between different components."

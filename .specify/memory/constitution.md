@@ -1,55 +1,101 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+    Sync Impact Report
 
-## Core Principles
+    - Version change: none -> 2.1
+    - Summary: Complete replacement of the generic template with a detailed, project-specific constitution.
+    - Added sections: Preamble & Governance, Advanced System Architecture, Technology Stack, Spec-Driven Development, Personalization & Multilingual 2.0, The RAG "Bill of Rights", Operational Excellence & Scoring, Final Declaration.
+    - Removed sections: All placeholder sections from the old template.
+    - Templates requiring updates:
+        - ✅ .specify/templates/plan-template.md (No update needed)
+        - ✅ .specify/templates/spec-template.md (No update needed)
+        - ✅ .specify/templates/tasks-template.md (No update needed)
+        - ✅ .gemini/commands/*.toml (No updates needed)
+    - Follow-up TODOs:
+        - TODO(RATIFICATION_DATE): The original ratification date is unknown and should be set.
+-->
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+# 📜 Unified AI Book Project – Technical Constitution (v2.1)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## 1. Preamble & Governance
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+This Constitution is the **Authoritative Source of Truth (ASoT)**. It transitions the project from a "linear AI-generated book" to a **Self-Evolving Knowledge Graph**. All architectural decisions must satisfy the **Rule of Three**: Scalability, Grounding, and Spec-Adherence.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+---
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## 2. Advanced System Architecture (The "Brain" & "Nervous System")
 
-### [PRINCIPLE_6_NAME]
+### 2.1 Agentic Orchestration Layer
 
+Instead of simple linear calls, we utilize a **Multi-Agent Supervisor Pattern**:
 
-[PRINCIPLE__DESCRIPTION]
+* **The Orchestrator:** (Claude 4 / Gemini 3.5) Routes tasks to specialized agents.
+* **The Verifier:** A separate "adversarial" agent that cross-checks LLM outputs against the **Book Spec** and **Fact-Base**.
+* **The Weaver:** Merges RAG context with user profile data to ensure the narrative voice is consistent yet personalized.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### 2.2 Data & Retrieval (Advanced RAG)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+* **Hybrid Search v2:** Integration of **Sparse (BM25)** and **Dense (Vector)** retrieval, unified by **Reciprocal Rank Fusion (RRF)**.
+* **Knowledge Graph (KG) Augmentation:** Use **Neo4j** or **SurrealDB** to map relationships between technical concepts, preventing "hallucinated connections."
+* **Semantic Cache:** Cache LLM responses for common queries using **Redis** to reduce latency and API costs by up to 40%.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+---
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## 3. Technology Stack (2026 Optimized)
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+| Layer | Technology | Rationale |
+| --- | --- | --- |
+| **Framework** | **Docusaurus 3.x + MDX 3** | Best-in-class DX; native support for interactive React components in docs. |
+| **Intelligence** | **Claude 4 (Writing) / Gemini 3 Pro (Multilingual)** | Claude for nuanced logic; Gemini for massive context window and translation. |
+| **State/Vector** | **Pinecone Serverless + Neon Postgres** | Decouples vector search from relational user data for GDPR/SOC2 compliance. |
+| **Backend** | **FastAPI (Python 3.13+)** | Native support for Task Groups and improved async performance. |
+| **Auth** | **Clerk** | Managed user sessions, metadata for personalization, and secure MFA. |
+| **Observability** | **LangSmith / Arize Phoenix** | Essential for tracking RAG drift and "Faithfulness" scores. |
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+---
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## 4. Spec-Driven Development (The "Blueprint")
+
+No content exists without a **Spec-Parent**.
+
+1. **Level 0 (Meta):** The Project Constitution.
+2. **Level 1 (Structural):** YAML-defined Book Architecture (Dependency maps of chapters).
+3. **Level 2 (Atomic):** Section Specs (LLM instructions, required code snippets, vocabulary constraints).
+4. **Validation:** CI/CD fails if the generated Markdown deviates from the **JSON Schema** of the spec.
+
+---
+
+## 5. Personalization & Multilingual 2.0
+
+### 5.1 Dynamic Context Injection
+
+The system doesn't just "rewrite" text; it **re-assembles** it.
+
+* **The Profile Vector:** A user's skill level and past interactions are converted into a "Preference Vector."
+* **Just-In-Time (JIT) Translation:** Technical terms are locked in a **Glossary.json**. The translation agent is forbidden from translating "Kubernetes" or "Prompt Injection" into Urdu unless defined in the glossary.
+
+---
+
+## 6. The RAG "Bill of Rights" (Strict Policy)
+
+* **Attribution:** Every AI-generated paragraph must include a `data-source` metadata tag.
+* **Strict Grounding:** If the information is not in the `docs/` folder, the agent must reply: *"This falls outside the project's current scope."*
+* **Privacy:** No user-identifiable information (PII) is ever passed to the LLM's training cycle (Opt-out by default).
+
+---
+
+## 7. Operational Excellence & Scoring
+
+To reach **Level 3 (Production-Grade)**, the system must maintain these KPIs:
+
+* **Faithfulness Score:** > 0.95 (Measuring how well the RAG stays within the text).
+* **Latency (TTFT):** < 400ms for streamed responses.
+* **Spec Adherence:** 100% (Verified via automated linting).
+
+---
+
+## 8. Final Declaration
+
+This project is not a static document; it is a **Technical Organism**. By adhering to this Constitution, we ensure the project remains modular, highly intelligent, and inherently trustworthy.
+
+---
+**Version**: 2.1 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-01-03

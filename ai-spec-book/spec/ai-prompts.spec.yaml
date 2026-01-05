@@ -1,0 +1,34 @@
+# AI Authoring Prompts and Rules
+
+# This file defines the contract for the AI content generator.
+
+# Default prompt for generating a chapter section.
+# Placeholders like {{concept}} will be replaced by the generation script.
+default_prompt: |
+  As an expert technical author in the field of robotics and AI, write a clear, concise, and educational section on the following concept: {{concept}}.
+
+  The target audience is advanced undergraduate students and engineers new to the field. Assume they have a working knowledge of Python but are new to the specific robotics concepts.
+
+  The section should:
+  1.  Start with a high-level introduction to the concept.
+  2.  Explain the core principles and importance of the concept in humanoid robotics.
+  3.  Provide a simple, well-commented code example in Python where applicable.
+  4.  Conclude with a summary of what the reader should have learned.
+
+  Maintain a professional and educational tone. Use Markdown for formatting.
+
+# Prompt for generating code examples.
+code_prompt: |
+  Provide a well-commented Python code example that demonstrates the following concept: {{concept}}.
+  The code should be simple enough for a beginner to understand but illustrative of the core idea.
+  It must be runnable in a standard ROS 2 Humble/Iron environment.
+
+rules:
+  - id: "R001"
+    description: "All generated content must be in Markdown format."
+  - id: "R002"
+    description: "All code examples must be in Python."
+  - id: "R003"
+    description: "The tone must be technical and educational."
+  - id: "R004"
+    description: "The AI must not invent new concepts not present in the section's specification."
